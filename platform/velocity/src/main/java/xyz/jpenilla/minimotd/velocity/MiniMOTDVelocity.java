@@ -44,8 +44,8 @@ import org.slf4j.Logger;
 import xyz.jpenilla.minimotd.common.CommandHandler;
 import xyz.jpenilla.minimotd.common.MiniMOTD;
 import xyz.jpenilla.minimotd.common.MiniMOTDPlatform;
+import xyz.jpenilla.minimotd.common.updatechecker.UpdateChecker;
 import xyz.jpenilla.minimotd.common.util.BrigadierUtil;
-import xyz.jpenilla.minimotd.common.util.UpdateChecker;
 
 public final class MiniMOTDVelocity implements MiniMOTDPlatform<Favicon> {
   private static final Set<Class<?>> LISTENER_CLASSES = ImmutableSet.of(
@@ -95,7 +95,7 @@ public final class MiniMOTDVelocity implements MiniMOTDPlatform<Favicon> {
     if (this.miniMOTD.configManager().pluginSettings().updateChecker()) {
       this.server.getScheduler().buildTask(
         this,
-        () -> new UpdateChecker().checkVersion().forEach(this.logger::info)
+        () -> new UpdateChecker(this.logger, "velocity", null).checkVersion()
       ).schedule();
     }
   }

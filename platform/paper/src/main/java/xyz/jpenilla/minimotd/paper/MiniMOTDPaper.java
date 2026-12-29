@@ -42,8 +42,8 @@ import org.slf4j.Logger;
 import xyz.jpenilla.minimotd.common.CommandHandler;
 import xyz.jpenilla.minimotd.common.MiniMOTD;
 import xyz.jpenilla.minimotd.common.MiniMOTDPlatform;
+import xyz.jpenilla.minimotd.common.updatechecker.UpdateChecker;
 import xyz.jpenilla.minimotd.common.util.BrigadierUtil;
-import xyz.jpenilla.minimotd.common.util.UpdateChecker;
 
 public final class MiniMOTDPaper extends JavaPlugin implements MiniMOTDPlatform<CachedServerIcon>, Listener {
 
@@ -76,7 +76,7 @@ public final class MiniMOTDPaper extends JavaPlugin implements MiniMOTDPlatform<
     if (!this.miniMOTD.configManager().pluginSettings().updateChecker()) {
       return;
     }
-    CompletableFuture.runAsync(() -> new UpdateChecker().checkVersion().forEach(this.getComponentLogger()::info)).whenComplete(($, thr) -> {
+    CompletableFuture.runAsync(() -> new UpdateChecker(this.getComponentLogger(), "paper", this.getServer().getMinecraftVersion()).checkVersion()).whenComplete(($, thr) -> {
       if (thr != null) {
         this.getComponentLogger().warn("Exception checking for updates", thr);
       }

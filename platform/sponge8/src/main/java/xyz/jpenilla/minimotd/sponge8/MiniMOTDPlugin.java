@@ -53,7 +53,7 @@ import org.spongepowered.plugin.metadata.PluginMetadata;
 import xyz.jpenilla.minimotd.common.CommandHandler;
 import xyz.jpenilla.minimotd.common.MiniMOTD;
 import xyz.jpenilla.minimotd.common.MiniMOTDPlatform;
-import xyz.jpenilla.minimotd.common.util.UpdateChecker;
+import xyz.jpenilla.minimotd.common.updatechecker.UpdateChecker;
 
 @Plugin("minimotd-sponge8")
 public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
@@ -96,7 +96,7 @@ public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
     if (this.miniMOTD.configManager().pluginSettings().updateChecker()) {
       Sponge.asyncScheduler().submit(Task.builder()
         .plugin(this.pluginContainer)
-        .execute(() -> new UpdateChecker().checkVersion().forEach(this.logger::info))
+        .execute(() -> new UpdateChecker(this.logger, "sponge", Sponge.platform().minecraftVersion().name()).checkVersion())
         .build());
     }
   }

@@ -8,6 +8,17 @@ import org.gradle.kotlin.dsl.getByType
 fun Project.lastCommitHash(): String =
   extensions.getByType<IndraGitExtension>().commit().orNull?.name?.substring(0, 7) ?: "unknown"
 
+fun Project.currentBranch(): String {
+  System.getenv("GITHUB_HEAD_REF")?.takeIf { it.isNotEmpty() }
+    ?.let { return it }
+  System.getenv("GITHUB_REF")?.takeIf { it.isNotEmpty() }
+    ?.let { return it.replaceFirst("refs/heads/", "") }
+
+  val indraGit = extensions.getByType<IndraGitExtension>().takeIf { it.isPresent }
+
+  return indraGit?.branchName()?.orNull ?: "detached-head"
+}
+
 val Project.libs: LibrariesForLibs
   get() = extensions.getByType()
 

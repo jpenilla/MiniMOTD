@@ -39,8 +39,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import xyz.jpenilla.minimotd.common.MiniMOTD;
 import xyz.jpenilla.minimotd.common.MiniMOTDPlatform;
+import xyz.jpenilla.minimotd.common.updatechecker.UpdateChecker;
 import xyz.jpenilla.minimotd.common.util.Nag;
-import xyz.jpenilla.minimotd.common.util.UpdateChecker;
 
 public final class MiniMOTDBukkit extends JavaPlugin implements MiniMOTDPlatform<CachedServerIcon> {
   private static final boolean PAPER_PING_EVENT_EXISTS = findClass("com.destroystokyo.paper.event.server.PaperServerListPingEvent") != null;
@@ -92,14 +92,14 @@ public final class MiniMOTDBukkit extends JavaPlugin implements MiniMOTDPlatform
     if (this.miniMOTD.configManager().pluginSettings().updateChecker()) {
       try {
         Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
-        CompletableFuture.runAsync(() -> new UpdateChecker().checkVersion().forEach(this.logger::info)).whenComplete(($, thr) -> {
+        CompletableFuture.runAsync(() -> new UpdateChecker(this.logger, "paper", this.getServer().getBukkitVersion().split("-")[0]).checkVersion()).whenComplete(($, thr) -> {
           if (thr != null) {
             this.logger.warn("Exception checking for updates", thr);
           }
         });
       } catch (final ReflectiveOperationException ex) {
         this.getServer().getScheduler().runTaskAsynchronously(this, () ->
-          new UpdateChecker().checkVersion().forEach(this.logger::info));
+          new UpdateChecker(this.logger, "paper", this.getServer().getBukkitVersion().split("-")[0]).checkVersion());
       }
     }
   }

@@ -29,6 +29,7 @@ import java.nio.file.Path;
 import java.util.concurrent.CompletableFuture;
 import javax.imageio.ImageIO;
 import net.kyori.adventure.platform.modcommon.MinecraftServerAudiences;
+import net.minecraft.SharedConstants;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.protocol.status.ServerStatus;
@@ -45,8 +46,8 @@ import org.slf4j.LoggerFactory;
 import xyz.jpenilla.minimotd.common.CommandHandler;
 import xyz.jpenilla.minimotd.common.MiniMOTD;
 import xyz.jpenilla.minimotd.common.MiniMOTDPlatform;
+import xyz.jpenilla.minimotd.common.updatechecker.UpdateChecker;
 import xyz.jpenilla.minimotd.common.util.BrigadierUtil;
-import xyz.jpenilla.minimotd.common.util.UpdateChecker;
 import xyz.jpenilla.minimotd.neoforge.access.ServerStatusFaviconAccess;
 
 @Mod("minimotd")
@@ -73,7 +74,7 @@ public final class MiniMOTDNeoForge implements MiniMOTDPlatform<ServerStatus.Fav
     });
     NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {
       if (this.miniMOTD.configManager().pluginSettings().updateChecker()) {
-        CompletableFuture.runAsync(() -> new UpdateChecker().checkVersion().forEach(this.logger()::info));
+        CompletableFuture.runAsync(() -> new UpdateChecker(this.logger(), "neoforge", SharedConstants.getCurrentVersion().name()).checkVersion());
       }
     });
     NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
