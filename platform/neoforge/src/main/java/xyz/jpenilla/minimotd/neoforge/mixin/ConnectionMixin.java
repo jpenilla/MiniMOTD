@@ -23,7 +23,9 @@
  */
 package xyz.jpenilla.minimotd.neoforge.mixin;
 
+import java.net.InetSocketAddress;
 import net.minecraft.network.Connection;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
 import org.spongepowered.asm.mixin.Mixin;
@@ -35,6 +37,7 @@ import xyz.jpenilla.minimotd.neoforge.access.ConnectionAccess;
 @Implements({@Interface(iface = ConnectionAccess.class, prefix = "miniMOTD$")})
 abstract class ConnectionMixin {
   private int miniMOTD$protocolVersion = -1;
+  private @Nullable InetSocketAddress miniMOTD$virtualHost;
 
   public void miniMOTD$protocolVersion(final int protocolVersion) {
     this.miniMOTD$protocolVersion = protocolVersion;
@@ -42,5 +45,13 @@ abstract class ConnectionMixin {
 
   public int miniMOTD$protocolVersion() {
     return this.miniMOTD$protocolVersion;
+  }
+
+  public void miniMOTD$virtualHost(final InetSocketAddress virtualHost) {
+    this.miniMOTD$virtualHost = virtualHost;
+  }
+
+  public @Nullable InetSocketAddress miniMOTD$virtualHost() {
+    return this.miniMOTD$virtualHost;
   }
 }

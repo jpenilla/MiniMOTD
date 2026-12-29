@@ -50,6 +50,10 @@ class VirtualHostMatchingTest {
     assertEquals("5", virtualHostSettings.findConfigStringForHost("1.2.3.domain.com", 25565));
     // TCPShield-mangled hostname
     assertEquals("5", virtualHostSettings.findConfigStringForHost("1.2.3.domain.com///127.0.0.1:25565///1681016669///MGQCMAW5X13a9cF5ysnWdrBLovH4wfVu60l7eBUwWsCI8vw0cuZ9aj+UM7+y1wC//qGHngIwRsCke7eCpO99HTHOVdvZKjx9G0E51ALqRFGWH7kxMhVKYNF2IfMaT1FfbS0/D0du", 25565));
+    // Forge marker and SRV trailing dot
+    assertEquals("1", virtualHostSettings.findConfigStringForHost("abc.xyz\0FML3\0", 25565));
+    assertEquals("1", virtualHostSettings.findConfigStringForHost("abc.xyz.", 25565));
+    assertEquals("3", virtualHostSettings.findConfigStringForHost("other_subdomain.abc.xyz.\0FML3\0", 25565));
     assertNull(virtualHostSettings.findConfigStringForHost("subdomain.subdomain.abc.xyz", 25565));
     assertNull(virtualHostSettings.findConfigStringForHost("google.com", 25565));
   }

@@ -75,6 +75,7 @@ public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
     this.pluginMetadata = pluginContainer.metadata();
     this.logger = LoggerFactory.getLogger(this.pluginMetadata.id());
     this.miniMOTD = new MiniMOTD<>(this);
+    this.miniMOTD.configManager().loadExtraConfigs();
     this.injector = injector.createChildInjector(new AbstractModule() {
       @Override
       protected void configure() {
@@ -161,5 +162,10 @@ public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
   @Override
   public @NonNull Favicon loadIcon(final @NonNull BufferedImage image) throws Exception {
     return Favicon.load(image);
+  }
+
+  @Override
+  public void onReload() {
+    this.miniMOTD.configManager().loadExtraConfigs();
   }
 }

@@ -58,7 +58,7 @@ abstract class ServerStatusPacketListenerImplMixin {
     final ServerStatus vanillaStatus = Objects.requireNonNull(minecraftServer.getStatus(), "vanillaStatus");
 
     final MiniMOTD<ServerStatus.Favicon> miniMOTD = miniMOTDNeoForge.miniMOTD();
-    final MOTDConfig config = miniMOTD.configManager().mainConfig();
+    final MOTDConfig config = miniMOTD.configManager().resolveConfig(((ConnectionAccess) this.connection).virtualHost());
 
     final PingResponse<ServerStatus.Favicon> response = miniMOTD.createMOTD(
       config,

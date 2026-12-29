@@ -74,6 +74,7 @@ public final class MiniMOTDFabric implements ModInitializer, MiniMOTDPlatform<Se
 
   @Override
   public void onInitialize() {
+    this.miniMOTD.configManager().loadExtraConfigs();
     this.registerCommand();
     ServerLifecycleEvents.SERVER_STARTING.register(minecraftServer -> {
       this.server = minecraftServer;
@@ -147,5 +148,10 @@ public final class MiniMOTDFabric implements ModInitializer, MiniMOTDPlatform<Se
     final ServerStatus.Favicon favicon = new ServerStatus.Favicon(out.toByteArray());
     ((ServerStatusFaviconAccess) (Object) favicon).cacheEncodedIcon();
     return favicon;
+  }
+
+  @Override
+  public void onReload() {
+    this.miniMOTD.configManager().loadExtraConfigs();
   }
 }

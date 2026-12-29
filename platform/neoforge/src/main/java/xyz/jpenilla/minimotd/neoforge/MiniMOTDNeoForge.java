@@ -67,6 +67,7 @@ public final class MiniMOTDNeoForge implements MiniMOTDPlatform<ServerStatus.Fav
     }
     instance = this;
 
+    this.miniMOTD.configManager().loadExtraConfigs();
     this.registerCommand();
     NeoForge.EVENT_BUS.addListener((ServerStartingEvent event) -> {
       this.server = event.getServer();
@@ -132,5 +133,10 @@ public final class MiniMOTDNeoForge implements MiniMOTDPlatform<ServerStatus.Fav
     final ServerStatus.Favicon favicon = new ServerStatus.Favicon(out.toByteArray());
     ((ServerStatusFaviconAccess) (Object) favicon).cacheEncodedIcon();
     return favicon;
+  }
+
+  @Override
+  public void onReload() {
+    this.miniMOTD.configManager().loadExtraConfigs();
   }
 }
