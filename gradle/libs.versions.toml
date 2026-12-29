@@ -1,13 +1,13 @@
 [versions]
-run-task = "3.1.0"
-resource-factory = "1.3.1"
-mod-publish-plugin = "2.2.0"
+run-task = "3.2.0"
+resource-factory = "1.5.0"
+mod-publish-plugin = "2.2.1"
 hangarPublishPlugin = "0.1.4"
 indra = "4.1.0"
 shadow = "9.6.1"
 adventure = "4.26.1"
 adventurePlatform = "4.4.1"
-adventurePlatformMod = "7.2.0"
+adventurePlatformMod = "7.3.0"
 configurate = "4.2.0"
 slf4j = "1.7.36"
 gson = "2.8.0"
@@ -16,16 +16,16 @@ paperApiLegacy = "1.16.5-R0.1-SNAPSHOT"
 paperApi = "1.21.11-R0.1-SNAPSHOT"
 paperlib = "1.0.8"
 waterfallApi = "1.16-R0.5-SNAPSHOT"
-fabricApi = "0.160.7+26.3"
-fabricLoader = "0.19.5"
-minecraft = "26.3"
+fabricApi = "0.170.1+26.4.1"
+fabricLoader = "0.20.1"
+minecraft = "26.4.1"
 spongeApi7 = "7.4.0"
 velocityApi = "3.4.0"
-neoforge = "26.3.0.4-beta"
+neoforge = "26.4.1.7-beta"
 
 [plugins]
 blossom = { id = "net.kyori.blossom", version = "2.2.0" }
-sponge-gradle-plugin = { id = "org.spongepowered.gradle.plugin", version = "2.3.0" }
+sponge-gradle-plugin = { id = "org.spongepowered.gradle.plugin", version = "2.5.1" }
 run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-task" }
 run-velocity = { id = "xyz.jpenilla.run-velocity" }
 run-waterfall = { id = "xyz.jpenilla.run-waterfall" }
@@ -50,7 +50,7 @@ brigadier = "com.mojang:brigadier:1.3.10"
 
 configurateHocon = { group = "org.spongepowered", name = "configurate-hocon", version.ref = "configurate" }
 
-jspecify = "org.jspecify:jspecify:1.0.0"
+jspecify = "org.jspecify:jspecify:1.0.1"
 
 slf4jApi = { group = "org.slf4j", name = "slf4j-api", version.ref = "slf4j" }
 slf4jJdk14 = { group = "org.slf4j", name = "slf4j-jdk14", version.ref = "slf4j" }

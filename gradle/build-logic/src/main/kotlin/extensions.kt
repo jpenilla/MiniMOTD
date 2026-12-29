@@ -53,6 +53,8 @@ val paperVersions = listOf(
   "26.1.2",
   "26.2",
   "26.3",
+  "26.4",
+  "26.4.1",
 )
 
 val productionJarAttribute = Attribute.of("minimotd.productionJar", String::class.java)

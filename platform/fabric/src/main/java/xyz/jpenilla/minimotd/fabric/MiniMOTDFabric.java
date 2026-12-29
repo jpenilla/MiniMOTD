@@ -35,6 +35,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.kyori.adventure.platform.modcommon.MinecraftServerAudiences;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.protocol.status.ServerStatus;
@@ -108,7 +109,7 @@ public final class MiniMOTDFabric implements ModInitializer, MiniMOTDPlatform<Se
       BrigadierUtil.buildTree(
         new CommandHandler(this.miniMOTD),
         sourceStack -> this.audiences().audience(sourceStack),
-        Commands.hasPermission(Commands.LEVEL_ADMINS)
+        Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS)
       )
     ));
   }

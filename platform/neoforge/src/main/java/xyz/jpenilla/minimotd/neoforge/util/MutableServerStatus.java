@@ -37,6 +37,7 @@ public final class MutableServerStatus {
   private Optional<ServerStatus.Version> version;
   private Optional<ServerStatus.Favicon> favicon;
   private boolean enforcesSecureChat;
+  private Optional<String> contact;
   private boolean isModded; // NeoForge addition
 
   public MutableServerStatus(final ServerStatus status) {
@@ -45,11 +46,12 @@ public final class MutableServerStatus {
     this.version = status.version();
     this.favicon = status.favicon();
     this.enforcesSecureChat = status.enforcesSecureChat();
+    this.contact = status.contact();
     this.isModded = status.isModded(); // NeoForge addition
   }
 
   public ServerStatus toServerStatus() {
-    return new ServerStatus(this.description, this.players, this.version, this.favicon, this.enforcesSecureChat, this.isModded);
+    return new ServerStatus(this.description, this.players, this.version, this.favicon, this.enforcesSecureChat, this.contact, this.isModded);
   }
 
   public Component description() {
@@ -94,5 +96,14 @@ public final class MutableServerStatus {
 
   public void enforcesSecureChat(final boolean enforcesSecureChat) {
     this.enforcesSecureChat = enforcesSecureChat;
+  }
+
+  public Optional<String> contact() {
+    return this.contact;
+  }
+
+  public void contact(final Optional<String> contact) {
+    Objects.requireNonNull(contact, "contact");
+    this.contact = contact;
   }
 }

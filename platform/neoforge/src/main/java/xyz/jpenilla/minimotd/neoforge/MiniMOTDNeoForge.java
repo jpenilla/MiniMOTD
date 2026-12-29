@@ -29,6 +29,7 @@ import java.nio.file.Path;
 import java.util.concurrent.CompletableFuture;
 import javax.imageio.ImageIO;
 import net.kyori.adventure.platform.modcommon.MinecraftServerAudiences;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.protocol.status.ServerStatus;
 import net.minecraft.server.MinecraftServer;
@@ -92,7 +93,7 @@ public final class MiniMOTDNeoForge implements MiniMOTDPlatform<ServerStatus.Fav
         BrigadierUtil.buildTree(
           new CommandHandler(this.miniMOTD),
           sourceStack -> this.audiences().audience(sourceStack),
-          Commands.hasPermission(Commands.LEVEL_ADMINS)
+          Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS)
         )
       );
     });

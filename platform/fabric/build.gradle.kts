@@ -57,6 +57,6 @@ tasks {
 publishMods.modrinth {
   environment = ModrinthEnvironment.DEDICATED_SERVER_ONLY
   modLoaders.add("fabric")
-  minecraftVersions.addAll(minecraftVersion)
+  minecraftVersions.addAll("26.4", "26.4.1")
   optional("miniplaceholders")
 }
