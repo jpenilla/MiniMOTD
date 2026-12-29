@@ -17,7 +17,7 @@
 - [NeoForge](https://neoforged.net/) (requires [adventure-platform-mod](https://modrinth.com/mod/adventure-platform-mod))
 
 #### Proxy Platforms
-- [Velocity](https://velocitypowered.com/)
+- [Velocity](https://velocitypowered.com/) (4.4+)
 - [Waterfall](https://papermc.io/downloads#Waterfall) / Bungeecord
 
 #### Downloads
