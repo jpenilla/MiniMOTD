@@ -40,7 +40,7 @@ public final class PluginSettings {
     + "https://modrinth.com/plugin/minimotd")
   private boolean updateChecker = true;
 
-  @Comment("Settings only applicable when running the plugin on a proxy (Velocity or Waterfall/Bungeecord) or Paper")
+  @Comment("Settings for virtual hosts. Supported on all platforms except Spigot (Paper is supported)")
   private VirtualHostSettings virtualHostSettings = new VirtualHostSettings();
 
   @ConfigSerializable
@@ -76,7 +76,7 @@ public final class PluginSettings {
 
     public @Nullable String findConfigStringForHost(@NonNull String host, final int port) {
       Objects.requireNonNull(this.splitVirtualHostConfigs, "processVirtualHosts must be called first");
-      host = processTcpShieldHostname(host).toLowerCase(Locale.ENGLISH) + ':' + port;
+      host = stripTrailingDot(processTcpShieldHostname(stripForgeMarker(host))).toLowerCase(Locale.ENGLISH) + ':' + port;
 
       final @Nullable String exactMatch = this.virtualHostConfigs.get(host);
       if (exactMatch != null) {
@@ -105,6 +105,17 @@ public final class PluginSettings {
       }
 
       return null;
+    }
+
+    private static String stripForgeMarker(final String hostname) {
+      // Forge clients append a null-separated marker, i.e. <actual hostname>\0FML3\0
+      final int separator = hostname.indexOf('\0');
+      return separator == -1 ? hostname : hostname.substring(0, separator);
+    }
+
+    private static String stripTrailingDot(final String hostname) {
+      // Present when the client connected using an SRV record
+      return hostname.endsWith(".") ? hostname.substring(0, hostname.length() - 1) : hostname;
     }
 
     private static String processTcpShieldHostname(final String hostname) {

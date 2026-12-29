@@ -23,8 +23,15 @@
  */
 package xyz.jpenilla.minimotd.fabric.access;
 
+import java.net.InetSocketAddress;
+import org.jspecify.annotations.Nullable;
+
 public interface ConnectionAccess {
   void protocolVersion(int protocolVersion);
 
   int protocolVersion();
+
+  void virtualHost(InetSocketAddress virtualHost);
+
+  @Nullable InetSocketAddress virtualHost();
 }

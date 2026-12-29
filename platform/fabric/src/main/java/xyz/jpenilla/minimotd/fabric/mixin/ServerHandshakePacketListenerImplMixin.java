@@ -23,6 +23,7 @@
  */
 package xyz.jpenilla.minimotd.fabric.mixin;
 
+import java.net.InetSocketAddress;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.handshake.ClientIntentionPacket;
 import net.minecraft.server.network.ServerHandshakePacketListenerImpl;
@@ -40,6 +41,8 @@ abstract class ServerHandshakePacketListenerImplMixin {
 
   @Inject(method = "handleIntention", at = @At("HEAD"))
   public void injectHandleIntention(final ClientIntentionPacket packet, final CallbackInfo ci) {
-    ((ConnectionAccess) this.connection).protocolVersion(packet.protocolVersion());
+    final ConnectionAccess access = (ConnectionAccess) this.connection;
+    access.protocolVersion(packet.protocolVersion());
+    access.virtualHost(InetSocketAddress.createUnresolved(packet.hostName(), packet.port()));
   }
 }

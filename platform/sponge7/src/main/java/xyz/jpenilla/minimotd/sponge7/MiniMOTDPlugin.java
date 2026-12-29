@@ -77,6 +77,7 @@ public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
     this.audiences = audiences;
     this.game = game;
     this.miniMOTD = new MiniMOTD<>(this);
+    this.miniMOTD.configManager().loadExtraConfigs();
     this.injector = injector.createChildInjector(new AbstractModule() {
       @Override
       protected void configure() {
@@ -158,5 +159,10 @@ public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
   @Override
   public @NonNull Favicon loadIcon(final @NonNull BufferedImage image) throws IOException {
     return this.game.getRegistry().loadFavicon(image);
+  }
+
+  @Override
+  public void onReload() {
+    this.miniMOTD.configManager().loadExtraConfigs();
   }
 }
