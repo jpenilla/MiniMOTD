@@ -8,6 +8,15 @@ plugins {
 val platformExtension = extensions.create<MiniMOTDPlatformExtension>("miniMOTDPlatform")
 
 tasks {
+  jar {
+    manifest {
+      attributes(
+        "MiniMOTD-Version" to project.version,
+        "MiniMOTD-Commit" to lastCommitHash(),
+        "MiniMOTD-Branch" to currentBranch(),
+      )
+    }
+  }
   val copyJar = register<FileCopyTask>("copyJar") {
     fileToCopy.set(platformExtension.jarTask.flatMap { it.archiveFile })
     destination.set(rootProject.layout.buildDirectory.dir("libs").flatMap {
@@ -31,4 +40,11 @@ if (name != "minimotd-bukkit-bungeecord") {
       accessToken.set(providers.environmentVariable("MODRINTH_TOKEN"))
     }
   }
+}
+
+configurations.consumable("productionJar") {
+  outgoing {
+    artifact(platformExtension.jarTask)
+  }
+  attributes.attribute(productionJarAttribute, "true")
 }

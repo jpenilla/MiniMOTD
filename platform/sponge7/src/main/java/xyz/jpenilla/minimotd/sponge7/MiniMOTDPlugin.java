@@ -1,7 +1,7 @@
 /*
  * This file is part of MiniMOTD, licensed under the MIT License.
  *
- * Copyright (c) 2020-2024 Jason Penilla
+ * Copyright (c) 2020-2025 Jason Penilla
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -32,7 +32,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import net.kyori.adventure.platform.spongeapi.SpongeAudiences;
 import org.bstats.sponge.Metrics;
-import org.checkerframework.checker.nullness.qual.NonNull;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.spongepowered.api.Game;
 import org.spongepowered.api.Sponge;
@@ -52,7 +52,7 @@ import org.spongepowered.api.scheduler.Task;
 import xyz.jpenilla.minimotd.common.CommandHandler;
 import xyz.jpenilla.minimotd.common.MiniMOTD;
 import xyz.jpenilla.minimotd.common.MiniMOTDPlatform;
-import xyz.jpenilla.minimotd.common.util.UpdateChecker;
+import xyz.jpenilla.minimotd.common.updatechecker.UpdateChecker;
 
 @Plugin(id = "minimotd-sponge7")
 public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
@@ -94,7 +94,7 @@ public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
     if (this.miniMOTD.configManager().pluginSettings().updateChecker()) {
       Task.builder()
         .async()
-        .execute(() -> new UpdateChecker().checkVersion().forEach(this.logger::info))
+        .execute(() -> new UpdateChecker(this.logger, "sponge", Sponge.getPlatform().getMinecraftVersion().getName()).checkVersion())
         .submit(this);
     }
   }

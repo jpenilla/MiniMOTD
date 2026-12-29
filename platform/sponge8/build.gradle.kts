@@ -34,6 +34,11 @@ sponge {
       loadOrder(PluginDependency.LoadOrder.AFTER)
       optional(false)
     }
+    dependency("miniplaceholders") {
+      loadOrder(PluginDependency.LoadOrder.AFTER)
+      optional(true)
+      version = "3.0.0"
+    }
   }
 }
 
@@ -50,9 +55,21 @@ publishMods.modrinth {
   modLoaders.add("sponge")
   minecraftVersions.addAll(
     "1.16.5",
-    "1.17.1",
     "1.18.2",
     "1.19.4",
-    "1.20.6"
+    "1.20.6",
+    "1.21.1",
+    "1.21.3",
+    "1.21.4",
+    "1.21.5",
+    "1.21.8",
+    "1.21.10",
+    "1.21.11",
+    "26.1.2",
+    "26.2",
+    "26.3",
+    "26.4",
+    "26.4.1",
   )
+  optional("miniplaceholders")
 }

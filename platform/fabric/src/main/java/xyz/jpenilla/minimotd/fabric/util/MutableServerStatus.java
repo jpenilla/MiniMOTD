@@ -1,7 +1,7 @@
 /*
  * This file is part of MiniMOTD, licensed under the MIT License.
  *
- * Copyright (c) 2020-2024 Jason Penilla
+ * Copyright (c) 2020-2025 Jason Penilla
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -27,17 +27,17 @@ import java.util.Objects;
 import java.util.Optional;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.status.ServerStatus;
-import org.checkerframework.checker.nullness.qual.NonNull;
-import org.checkerframework.framework.qual.DefaultQualifier;
+import org.jspecify.annotations.NullMarked;
 
 @SuppressWarnings({"OptionalUsedAsFieldOrParameterType", "unused"})
-@DefaultQualifier(NonNull.class)
+@NullMarked
 public final class MutableServerStatus {
   private Component description;
   private Optional<ServerStatus.Players> players;
   private Optional<ServerStatus.Version> version;
   private Optional<ServerStatus.Favicon> favicon;
   private boolean enforcesSecureChat;
+  private Optional<String> contact;
 
   public MutableServerStatus(final ServerStatus status) {
     this.description = status.description();
@@ -45,10 +45,11 @@ public final class MutableServerStatus {
     this.version = status.version();
     this.favicon = status.favicon();
     this.enforcesSecureChat = status.enforcesSecureChat();
+    this.contact = status.contact();
   }
 
   public ServerStatus toServerStatus() {
-    return new ServerStatus(this.description, this.players, this.version, this.favicon, this.enforcesSecureChat);
+    return new ServerStatus(this.description, this.players, this.version, this.favicon, this.enforcesSecureChat, this.contact);
   }
 
   public Component description() {
@@ -93,5 +94,14 @@ public final class MutableServerStatus {
 
   public void enforcesSecureChat(final boolean enforcesSecureChat) {
     this.enforcesSecureChat = enforcesSecureChat;
+  }
+
+  public Optional<String> contact() {
+    return this.contact;
+  }
+
+  public void contact(final Optional<String> contact) {
+    Objects.requireNonNull(contact, "contact");
+    this.contact = contact;
   }
 }

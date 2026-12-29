@@ -11,15 +11,35 @@ version = (version as String)
 
 indra {
   javaVersions {
-    minimumToolchain(17)
-    target(8)
+    target(17)
+    minimumToolchain(25)
+    testWith(17, 21, 25)
   }
   github(Constants.GITHUB_USER, Constants.GITHUB_REPO)
   mitLicense()
 }
 
+java.disableAutoTargetJvm()
+
+repositories {
+  mavenCentral {
+    mavenContent { releasesOnly() }
+  }
+  maven("https://repo.jpenilla.xyz/snapshots/") {
+    mavenContent {
+      snapshotsOnly()
+      includeGroup("xyz.jpenilla")
+    }
+  }
+  maven("https://central.sonatype.com/repository/maven-snapshots/") {
+    mavenContent { snapshotsOnly() }
+  }
+  maven("https://repo.papermc.io/repository/maven-public/")
+  maven("https://repo.spongepowered.org/repository/maven-public/")
+}
+
 dependencies {
-  testImplementation(libs.jupiterEngine)
+  testImplementation(libs.junitJupiter)
   testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 

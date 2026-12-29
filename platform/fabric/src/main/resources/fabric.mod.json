@@ -23,8 +23,9 @@
     "minimotd-fabric.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.15.10",
-    "fabric": "*",
-    "minecraft": "~1.20.5"
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": ">=26.4",
+    "adventure-platform-fabric": "*"
   }
 }

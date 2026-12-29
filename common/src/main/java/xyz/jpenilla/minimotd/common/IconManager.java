@@ -1,7 +1,7 @@
 /*
  * This file is part of MiniMOTD, licensed under the MIT License.
  *
- * Copyright (c) 2020-2024 Jason Penilla
+ * Copyright (c) 2020-2025 Jason Penilla
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -34,8 +34,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Stream;
 import javax.imageio.ImageIO;
-import org.checkerframework.checker.nullness.qual.NonNull;
-import org.checkerframework.checker.nullness.qual.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 public final class IconManager<I> {
   private final Map<String, I> icons = new ConcurrentHashMap<>();
@@ -69,7 +69,8 @@ public final class IconManager<I> {
       final BufferedImage bufferedImage = ImageIO.read(inputStream);
       if (bufferedImage.getHeight() == 64 && bufferedImage.getWidth() == 64) {
         final I newIcon = this.miniMOTD.platform().loadIcon(bufferedImage);
-        this.icons.put(iconFile.getFileName().toString().split("\\.")[0], newIcon);
+        final String fileName = iconFile.getFileName().toString();
+        this.icons.put(fileName.substring(0, fileName.lastIndexOf('.')), newIcon);
       } else {
         this.miniMOTD.logger().warn("Could not load {}: image must be 64x64px", iconFile.getFileName());
       }

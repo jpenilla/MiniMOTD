@@ -1,10 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base"
+    "config:recommended"
   ],
   "ignoreDeps": [
-    "quiet-fabric-loom",
+    "xyz.jpenilla.quiet-fabric-loom",
     "com.mojang:minecraft",
     "com.google.code.gson:gson"
   ],
@@ -13,20 +13,52 @@
   ],
   "packageRules": [
     {
+      "description": "Keep the Sponge 7 module on SpongeAPI 7",
+      "matchPackageNames": [
+        "org.spongepowered:spongeapi"
+      ],
+      "allowedVersions": "/^7\\./"
+    },
+    {
+      "description": "Stay on SLF4J 1",
+      "matchPackageNames": [
+        "org.slf4j:**"
+      ],
+      "allowedVersions": "/^1\\./"
+    },
+    {
       "description": "Correct Fabric API version handling",
-      "matchPackageNames": ["net.fabricmc.fabric-api:fabric-api", "net.fabricmc.fabric-api:fabric-api-deprecated"],
+      "matchPackageNames": [
+        "net.fabricmc.fabric-api:fabric-api",
+        "net.fabricmc.fabric-api:fabric-api-deprecated"
+      ],
       "versioning": "regex:^(?<major>\\d+)(\\.(?<minor>\\d+))?(\\.(?<patch>\\d+))?(?:\\+(?<compatibility>.*))?$"
     },
     {
-      "matchManagers": ["github-actions", "gradle-wrapper"],
+      "description": "Correct NeoForge version handling",
+      "matchPackageNames": [
+        "net.neoforged:neoforge"
+      ],
+      "versioning": "regex:^(?<compatibility>(?:\\d+\\.){3})(?<minor>\\d+)(?:-beta)?$"
+    },
+    {
+      "matchManagers": [
+        "github-actions",
+        "gradle-wrapper"
+      ],
       "groupName": "gradle and github actions"
     },
     {
-      "matchDepTypes": ["plugin"],
+      "matchDepTypes": [
+        "plugin"
+      ],
       "groupName": "gradle and github actions"
     },
     {
-      "matchPaths": ["build-logic/*", "buildSrc/*"],
+      "matchFileNames": [
+        "build-logic/*",
+        "buildSrc/*"
+      ],
       "groupName": "gradle and github actions"
     }
   ],
