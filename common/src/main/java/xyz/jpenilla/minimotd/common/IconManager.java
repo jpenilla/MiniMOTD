@@ -69,7 +69,8 @@ public final class IconManager<I> {
       final BufferedImage bufferedImage = ImageIO.read(inputStream);
       if (bufferedImage.getHeight() == 64 && bufferedImage.getWidth() == 64) {
         final I newIcon = this.miniMOTD.platform().loadIcon(bufferedImage);
-        this.icons.put(iconFile.getFileName().toString().split("\\.")[0], newIcon);
+        final String fileName = iconFile.getFileName().toString();
+        this.icons.put(fileName.substring(0, fileName.lastIndexOf('.')), newIcon);
       } else {
         this.miniMOTD.logger().warn("Could not load {}: image must be 64x64px", iconFile.getFileName());
       }
