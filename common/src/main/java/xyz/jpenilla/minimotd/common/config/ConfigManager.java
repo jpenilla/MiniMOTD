@@ -64,7 +64,8 @@ public final class ConfigManager {
     this.pluginSettingsLoader = new ConfigLoader<>(
       PluginSettings.class,
       this.miniMOTD.dataDirectory().resolve("plugin_settings.conf"),
-      options -> options.header("MiniMOTD Plugin Configuration")
+      options -> options.header("MiniMOTD Plugin Configuration"),
+      PluginSettings::migrate
     );
   }
 
@@ -141,9 +142,9 @@ public final class ConfigManager {
     if (address == null) {
       return this.mainConfig();
     }
-    final String configString = this.pluginSettings().proxySettings().findConfigStringForHost(address.getHostString(), address.getPort());
+    final String configString = this.pluginSettings().virtualHostSettings().findConfigStringForHost(address.getHostString(), address.getPort());
 
-    if (this.pluginSettings().proxySettings().virtualHostTestMode()) {
+    if (this.pluginSettings().virtualHostSettings().virtualHostTestMode()) {
       this.miniMOTD.platform().logger().info("[virtual-host-debug] Virtual Host: '{}:{}', Selected Config: '{}'", address.getHostString(), address.getPort(), configString == null ? "default" : configString);
     }
 

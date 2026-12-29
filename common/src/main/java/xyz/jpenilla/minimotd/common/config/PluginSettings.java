@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+import org.spongepowered.configurate.ConfigurationNode;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Comment;
 
@@ -40,18 +41,18 @@ public final class PluginSettings {
   private boolean updateChecker = true;
 
   @Comment("Settings only applicable when running the plugin on a proxy (Velocity or Waterfall/Bungeecord) or Paper")
-  private ProxySettings proxySettings = new ProxySettings();
+  private VirtualHostSettings virtualHostSettings = new VirtualHostSettings();
 
   @ConfigSerializable
-  public static final class ProxySettings {
+  public static final class VirtualHostSettings {
 
-    public ProxySettings() {
+    public VirtualHostSettings() {
       this.virtualHostConfigs.put("minigames.example.com:25565", "default");
       this.virtualHostConfigs.put("survival.example.com:25565", "survival");
       this.virtualHostConfigs.put("skyblock.example.com:25565", "skyblock");
     }
 
-    public ProxySettings(final Map<String, String> virtualHostConfigs) {
+    public VirtualHostSettings(final Map<String, String> virtualHostConfigs) {
       this.virtualHostConfigs.putAll(virtualHostConfigs);
     }
 
@@ -132,8 +133,17 @@ public final class PluginSettings {
     }
   }
 
-  public @NonNull ProxySettings proxySettings() {
-    return this.proxySettings;
+  public @NonNull VirtualHostSettings virtualHostSettings() {
+    return this.virtualHostSettings;
+  }
+
+  static void migrate(final @NonNull ConfigurationNode node) {
+    // proxy-settings was renamed to virtual-host-settings in 2.4.0
+    final ConfigurationNode oldSettings = node.node("proxy-settings");
+    final ConfigurationNode newSettings = node.node("virtual-host-settings");
+    if (!oldSettings.virtual() && newSettings.virtual()) {
+      newSettings.from(oldSettings);
+    }
   }
 
   public boolean updateChecker() {
@@ -142,6 +152,6 @@ public final class PluginSettings {
 
   @PostProcessor
   private void processVirtualHosts() {
-    this.proxySettings.processVirtualHosts();
+    this.virtualHostSettings.processVirtualHosts();
   }
 }

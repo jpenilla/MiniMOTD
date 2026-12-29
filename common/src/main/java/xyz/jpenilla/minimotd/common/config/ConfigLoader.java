@@ -32,6 +32,7 @@ import java.util.function.UnaryOperator;
 import org.jspecify.annotations.NullMarked;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import org.spongepowered.configurate.ConfigurateException;
+import org.spongepowered.configurate.ConfigurationNode;
 import org.spongepowered.configurate.ConfigurationOptions;
 import org.spongepowered.configurate.hocon.HoconConfigurationLoader;
 import org.spongepowered.configurate.objectmapping.ObjectMapper;
@@ -50,13 +51,16 @@ public final class ConfigLoader<C> {
 
   private final HoconConfigurationLoader loader;
   private final ObjectMapper<C> mapper;
+  private final Consumer<ConfigurationNode> migration;
   private final List<Consumer<C>> postProcess;
 
   public ConfigLoader(
     final Class<C> configClass,
     final Path configPath,
-    final UnaryOperator<ConfigurationOptions> optionsModifier
+    final UnaryOperator<ConfigurationOptions> optionsModifier,
+    final Consumer<ConfigurationNode> migration
   ) {
+    this.migration = migration;
     this.postProcess = this.findPostProcessors(configClass);
     this.loader = HoconConfigurationLoader.builder()
       .path(configPath)
@@ -94,6 +98,14 @@ public final class ConfigLoader<C> {
 
   public ConfigLoader(
     final Class<C> configClass,
+    final Path configPath,
+    final UnaryOperator<ConfigurationOptions> optionsModifier
+  ) {
+    this(configClass, configPath, optionsModifier, node -> {});
+  }
+
+  public ConfigLoader(
+    final Class<C> configClass,
     final Path configPath
   ) {
     this(configClass, configPath, options -> options);
@@ -101,6 +113,7 @@ public final class ConfigLoader<C> {
 
   public C load() throws ConfigurateException {
     final CommentedConfigurationNode node = this.loader.load();
+    this.migration.accept(node);
     final C config = this.mapper.load(node);
     for (final Consumer<C> processor : this.postProcess) {
       processor.accept(config);
