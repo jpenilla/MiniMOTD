@@ -19,7 +19,6 @@ dependencies {
   })
 
   implementation(libs.adventurePlatformFabric)
-  include(libs.adventurePlatformFabric)
 }
 
 miniMOTDPlatform {
@@ -58,5 +57,7 @@ publishMods.modrinth {
   environment = ModrinthEnvironment.DEDICATED_SERVER_ONLY
   modLoaders.add("fabric")
   minecraftVersions.addAll("26.4", "26.4.1")
+  requires("fabric-api")
+  requires("adventure-platform-mod")
   optional("miniplaceholders")
 }
