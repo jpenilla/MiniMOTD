@@ -29,6 +29,7 @@ import com.google.inject.Injector;
 import com.google.inject.TypeLiteral;
 import java.awt.image.BufferedImage;
 import java.nio.file.Path;
+import org.bstats.sponge.Metrics;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -68,6 +69,7 @@ public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
   public MiniMOTDPlugin(
     @ConfigDir(sharedRoot = false) final @NonNull Path dataDirectory,
     final @NonNull PluginContainer pluginContainer,
+    final Metrics.@NonNull Factory metricsFactory,
     final @NonNull Injector injector
   ) {
     this.dataDirectory = dataDirectory;
@@ -90,6 +92,7 @@ public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
         .order(Order.DEFAULT)
         .build()
     );
+    metricsFactory.make(10768);
   }
 
   @Listener

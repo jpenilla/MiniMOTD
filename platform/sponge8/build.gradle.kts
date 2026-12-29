@@ -8,6 +8,7 @@ plugins {
 
 dependencies {
   implementation(projects.minimotdCommon)
+  implementation(libs.bstatsSponge)
 }
 
 sponge {
@@ -45,6 +46,7 @@ sponge {
 tasks {
   shadowJar {
     configureForNativeAdventurePlatform()
+    commonRelocation("org.bstats")
     dependencies {
       exclude(dependency("io.leangen.geantyref:geantyref"))
     }
