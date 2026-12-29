@@ -6,7 +6,6 @@ dependencies {
   implementation(projects.minimotdCommon)
   implementation(libs.adventurePlatformSpongeApi)
   compileOnly(libs.spongeApi7)
-  implementation(libs.bstatsSponge)
 }
 
 tasks {
@@ -26,7 +25,6 @@ tasks {
   shadowJar {
     commonRelocation("io.leangen.geantyref")
     commonRelocation("net.kyori")
-    commonRelocation("org.bstats")
   }
 }
 

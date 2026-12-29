@@ -31,7 +31,6 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Path;
 import net.kyori.adventure.platform.spongeapi.SpongeAudiences;
-import org.bstats.sponge.Metrics;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.spongepowered.api.Game;
@@ -68,7 +67,6 @@ public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
     final @NonNull Logger logger,
     @ConfigDir(sharedRoot = false) final @NonNull Path dataDirectory,
     final @NonNull SpongeAudiences audiences,
-    final Metrics.@NonNull Factory metricsFactory,
     final @NonNull Injector injector,
     final @NonNull Game game
   ) {
@@ -84,7 +82,6 @@ public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
         }).toInstance(MiniMOTDPlugin.this.miniMOTD);
       }
     });
-    metricsFactory.make(10768);
   }
 
   @Listener
