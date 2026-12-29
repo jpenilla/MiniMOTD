@@ -35,8 +35,8 @@ import org.spongepowered.configurate.objectmapping.meta.Comment;
 @ConfigSerializable
 public final class PluginSettings {
 
-  @Comment("Do you want the plugin to check for updates on GitHub at launch?\n"
-    + "https://github.com/jpenilla/MiniMOTD")
+  @Comment("Do you want the plugin to check for updates on Modrinth at launch?\n"
+    + "https://modrinth.com/plugin/minimotd")
   private boolean updateChecker = true;
 
   @Comment("Settings only applicable when running the plugin on a proxy (Velocity or Waterfall/Bungeecord) or Paper")
