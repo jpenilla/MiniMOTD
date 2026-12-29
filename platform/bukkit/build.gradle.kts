@@ -47,6 +47,6 @@ bukkitPluginYaml {
 runPaper.folia.registerTask()
 
 publishMods.modrinth {
-  modLoaders.addAll("paper", "folia")
+  modLoaders.addAll("spigot", "paper", "folia")
   minecraftVersions = bukkitVersions
 }
