@@ -11,7 +11,7 @@
 
 #### Server Platforms
 - [Paper](https://papermc.io/)
-- [Sponge API 8](https://www.spongepowered.org/)
+- [Sponge API 12+](https://www.spongepowered.org/)
 - [Sponge API 7](https://www.spongepowered.org/)
 - [Fabric](https://fabricmc.net/) (requires [Fabric API](https://modrinth.com/mod/fabric-api) and [adventure-platform-mod](https://modrinth.com/mod/adventure-platform-mod))
 - [NeoForge](https://neoforged.net/) (requires [adventure-platform-mod](https://modrinth.com/mod/adventure-platform-mod))

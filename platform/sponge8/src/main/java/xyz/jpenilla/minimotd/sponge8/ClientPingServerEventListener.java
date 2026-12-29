@@ -41,8 +41,8 @@ final class ClientPingServerEventListener implements EventListener<ClientPingSer
 
   static {
     try {
-      final Class<?> protocolMinecraftVersion = Class.forName("org.spongepowered.common.ProtocolMinecraftVersion");
-      GET_PROTOCOL = protocolMinecraftVersion.getMethod("getProtocol");
+      // Not in the API version we compile against
+      GET_PROTOCOL = MinecraftVersion.class.getMethod("protocolVersion");
     } catch (final ReflectiveOperationException ex) {
       throw new RuntimeException(ex);
     }
