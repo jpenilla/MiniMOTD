@@ -22,7 +22,7 @@ hangarPublish.publications.register("plugin") {
     }
     velocity {
       jar.set(jar("velocity"))
-      platformVersions.addAll("3.4")
+      platformVersions.addAll("4.4.0", "4.4.1")
       dependencies.hangar("MiniPlaceholders") {
         required = false
       }
