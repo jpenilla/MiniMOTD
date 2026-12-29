@@ -19,7 +19,7 @@ waterfallApi = "1.16-R0.5-SNAPSHOT"
 fabricApi = "0.170.1+26.4.1"
 fabricLoader = "0.20.1"
 minecraft = "26.4.1"
-spongeApi7 = "7.4.0"
+spongeApi7 = "17.0.0"
 velocityApi = "4.4.1"
 neoforge = "26.4.1.7-beta"
 
