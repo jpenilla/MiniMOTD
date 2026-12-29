@@ -13,6 +13,20 @@
   ],
   "packageRules": [
     {
+      "description": "Keep the Sponge 7 module on SpongeAPI 7",
+      "matchPackageNames": [
+        "org.spongepowered:spongeapi"
+      ],
+      "allowedVersions": "/^7\\./"
+    },
+    {
+      "description": "Stay on SLF4J 1",
+      "matchPackageNames": [
+        "org.slf4j:**"
+      ],
+      "allowedVersions": "/^1\\./"
+    },
+    {
       "description": "Correct Fabric API version handling",
       "matchPackageNames": [
         "net.fabricmc.fabric-api:fabric-api",
