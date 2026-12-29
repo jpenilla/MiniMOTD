@@ -87,7 +87,7 @@ record ModrinthUpdateChecker(Logger logger, String project, String currentVersio
 
   private List<Release> fetchReleases() throws IOException {
     final String loaders = URLEncoder.encode(UpdateChecker.GSON.toJson(List.of(this.loader)), StandardCharsets.UTF_8);
-    // proxies don't have a Minecraft version
+    // null for proxies, and for platforms where one jar supports many Minecraft versions
     final String gameVersions = this.minecraftVersion == null
       ? ""
       : "&game_versions=" + URLEncoder.encode(UpdateChecker.GSON.toJson(List.of(this.minecraftVersion)), StandardCharsets.UTF_8);

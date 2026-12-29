@@ -94,7 +94,7 @@ public final class MiniMOTDPlugin implements MiniMOTDPlatform<Favicon> {
     if (this.miniMOTD.configManager().pluginSettings().updateChecker()) {
       Task.builder()
         .async()
-        .execute(() -> new UpdateChecker(this.logger, "sponge", Sponge.getPlatform().getMinecraftVersion().getName()).checkVersion())
+        .execute(() -> new UpdateChecker(this.logger, "sponge", null).checkVersion())
         .submit(this);
     }
   }
