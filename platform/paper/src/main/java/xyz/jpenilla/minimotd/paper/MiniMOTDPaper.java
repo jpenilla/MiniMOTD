@@ -52,6 +52,7 @@ public final class MiniMOTDPaper extends JavaPlugin implements MiniMOTDPlatform<
   @Override
   public void onEnable() {
     this.miniMOTD = new MiniMOTD<>(this);
+    this.miniMOTD.configManager().loadExtraConfigs();
 
     this.getServer().getPluginManager().registerEvents(this, this);
     this.getServer().getPluginManager().registerEvents(new PingListener(this.miniMOTD), this);
@@ -96,5 +97,10 @@ public final class MiniMOTDPaper extends JavaPlugin implements MiniMOTDPlatform<
   @Override
   public @NonNull CachedServerIcon loadIcon(final @NonNull BufferedImage image) throws Exception {
     return this.getServer().loadServerIcon(image);
+  }
+
+  @Override
+  public void onReload() {
+    this.miniMOTD.configManager().loadExtraConfigs();
   }
 }

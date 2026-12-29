@@ -39,7 +39,7 @@ public final class PluginSettings {
     + "https://github.com/jpenilla/MiniMOTD")
   private boolean updateChecker = true;
 
-  @Comment("Settings only applicable when running the plugin on a proxy (Velocity or Waterfall/Bungeecord)")
+  @Comment("Settings only applicable when running the plugin on a proxy (Velocity or Waterfall/Bungeecord) or Paper")
   private ProxySettings proxySettings = new ProxySettings();
 
   @ConfigSerializable
